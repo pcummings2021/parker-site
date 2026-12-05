@@ -28,6 +28,11 @@ try {
   for (const page of ["about", "experience", "contact"]) {
     const response = await fetch(`${origin}/${page}`);
     assert.equal(response.status, 200);
+    assert.equal(response.headers.get("x-content-type-options"), "nosniff");
+    assert.equal(response.headers.get("x-frame-options"), "DENY");
+    assert.equal(response.headers.get("referrer-policy"), "strict-origin-when-cross-origin");
+    assert.match(response.headers.get("content-security-policy") ?? "", /frame-ancestors 'none'/);
+    assert.match(response.headers.get("content-security-policy") ?? "", /form-action 'self'/);
     const html = await response.text();
     assert.ok(html.includes(`href="https://parkerparkerparker.com/${page}"`));
     assert.match(html, /<details[^>]*class="mobile-menu"/);
