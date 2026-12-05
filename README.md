@@ -17,7 +17,7 @@ Use Node.js 24. Pull requests run ESLint, TypeScript, a production build, and sm
 
 ## Deployment
 
-Vercel deploys `main` to production at [parkerparkerparker.com](https://parkerparkerparker.com). The GitHub Actions dev deploy hook builds previews from `dev`. The separate `parker-site-tf` repository manages the Route 53 apex record.
+Vercel deploys `main` to production at [parkerparkerparker.com](https://parkerparkerparker.com). Vercel builds previews on pushes to `dev`. Run the `Redeploy dev preview` workflow to rebuild that branch manually. The separate `parker-site-tf` repository manages the Route 53 apex record.
 
 ## Contact form
 
