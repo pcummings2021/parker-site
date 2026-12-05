@@ -9,6 +9,7 @@ export default function AsciiGlobe() {
   const frameRef = useRef<HTMLPreElement>(null);
   const angleRef = useRef(0);
   const blipId = useRef(0);
+  const [paused, setPaused] = useState(false);
   const [blips, setBlips] = useState<{ id: number; x: number; y: number }[]>([]);
 
   function addBlip(event: MouseEvent<HTMLButtonElement>) {
@@ -47,7 +48,7 @@ export default function AsciiGlobe() {
     }
 
     function syncAnimation() {
-      const shouldAnimate = inView && !document.hidden && !reducedMotion.matches;
+      const shouldAnimate = !paused && inView && !document.hidden && !reducedMotion.matches;
       if (shouldAnimate && !animationId) {
         previousTime = 0;
         animationId = window.requestAnimationFrame(animate);
@@ -71,26 +72,31 @@ export default function AsciiGlobe() {
       document.removeEventListener("visibilitychange", syncAnimation);
       reducedMotion.removeEventListener("change", syncAnimation);
     };
-  }, []);
+  }, [paused]);
 
   return (
-    <div className="ascii-globe">
-      <pre ref={frameRef} aria-hidden="true" className="ascii-globe-frame">{initialFrame}</pre>
-      <button type="button" className="globe-trigger" aria-label="Create a blip on the globe" onClick={addBlip} />
-      {blips.map((blip) => (
-        <svg
-          key={blip.id}
-          className="globe-blip"
-          style={{ left: blip.x, top: blip.y }}
-          width="28" height="28" viewBox="-14 -14 28 28"
-          fill="none" stroke="currentColor" strokeWidth="1"
-          aria-hidden="true"
-          onAnimationEnd={() => setBlips((current) => current.filter(({ id }) => id !== blip.id))}
-        >
-          <circle r="2" />
-          <path d="M0-5v-5M0 5v5M-5 0h-5M5 0h5M-4-4l-3-3M4 4l3 3M-4 4l-3 3M4-4l3-3" />
-        </svg>
-      ))}
+    <div className="globe-decoration">
+      <div className="ascii-globe">
+        <pre ref={frameRef} aria-hidden="true" className="ascii-globe-frame">{initialFrame}</pre>
+        <button type="button" className="globe-trigger" aria-label="Create a blip on the globe" onClick={addBlip} />
+        {blips.map((blip) => (
+            <svg
+              key={blip.id}
+              className="globe-blip"
+              style={{ left: blip.x, top: blip.y }}
+              width="28" height="28" viewBox="-14 -14 28 28"
+              fill="none" stroke="currentColor" strokeWidth="1"
+              aria-hidden="true"
+              onAnimationEnd={() => setBlips((current) => current.filter(({ id }) => id !== blip.id))}
+            >
+              <circle r="2" />
+              <path d="M0-5v-5M0 5v5M-5 0h-5M5 0h5M-4-4l-3-3M4 4l3 3M-4 4l-3 3M4-4l3-3" />
+            </svg>
+        ))}
+      </div>
+      <button type="button" className="globe-pause" onClick={() => setPaused((current) => !current)}>
+        {paused ? "Play globe" : "Pause globe"}
+      </button>
     </div>
   );
 }

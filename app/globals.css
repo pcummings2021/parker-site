@@ -19,7 +19,7 @@ body {
 ::selection { background: var(--ink); color: var(--paper); }
 
 a { color: inherit; text-underline-offset: 0.2em; }
-a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visible {
+a:focus-visible, button:focus-visible, summary:focus-visible, input:focus-visible, textarea:focus-visible {
   outline: 2px solid var(--ink);
   outline-offset: 4px;
 }
@@ -32,7 +32,9 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
 }
 
 .site-header { position: relative; }
-.menu-toggle { display: none; }
+.mobile-menu, .menu-icon-close { display: none; }
+.mobile-menu[open] .menu-icon-open { display: none; }
+.mobile-menu[open] .menu-icon-close { display: inline; }
 .site-nav {
   display: flex;
   flex-wrap: wrap;
@@ -47,7 +49,12 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
 .skip-link:focus { left: 24px; top: 16px; z-index: 10; background: var(--paper); padding: 8px; }
 
 .site-globe { padding-top: 48px; }
-.ascii-globe { position: relative; width: fit-content; margin: 0 auto 38px; text-align: center; }
+.globe-decoration { display: grid; justify-items: center; gap: 6px; margin-bottom: 30px; }
+.ascii-globe { position: relative; width: fit-content; margin-inline: auto; text-align: center; }
+.globe-pause { min-height: 24px; padding-inline: 8px; font-size: 13px; text-decoration: underline; cursor: pointer; }
+@media (prefers-reduced-motion: reduce) {
+  .globe-pause { display: none; }
+}
 .globe-trigger {
   position: absolute;
   inset: 0;
@@ -86,12 +93,15 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
   white-space: pre;
   user-select: none;
 }
+.page > h1 { margin: 0 0 1em; font-size: 20px; font-weight: 700; }
+.page-content a { text-decoration: underline; overflow-wrap: anywhere; }
 .page-content p { margin: 0 0 1.5em; }
 .page-content h2, .page-content h3 { margin: 0 0 0.35em; font-size: 16px; font-weight: 700; }
 .page-content ul { margin: 0; padding-left: 1.5em; }
 .page-content li { padding-left: 0.2em; }
 .about-topics { list-style: none; }
 .about-topics li + li { margin-top: 12px; }
+.page-content .about-experience { margin-top: 1.5em; }
 .about-section { margin-top: 48px; }
 .education-school { margin-top: 24px; }
 .education-school-heading {
@@ -120,7 +130,9 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
 .experience-item li + li { margin-top: 16px; }
 .experience-meta { margin-bottom: 1em !important; font-size: 14px; }
 
-.contact-form { display: grid; gap: 24px; margin-top: 42px; }
+.contact-form, .contact-fields { display: grid; gap: 24px; }
+.contact-form { margin-top: 32px; }
+.contact-fields { min-inline-size: 0; margin: 0; border: 0; padding: 0; }
 .contact-form label { display: block; margin-bottom: 6px; }
 .contact-field {
   display: block;
@@ -148,6 +160,8 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
 
 @media (max-width: 600px) {
   .site-shell { padding-block: 20px 72px; }
+  .desktop-nav { display: none; }
+  .mobile-menu { display: block; }
   .menu-toggle {
     display: flex;
     align-items: center;
@@ -162,8 +176,8 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
     cursor: pointer;
     touch-action: manipulation;
   }
-  .site-nav {
-    display: none;
+  .menu-toggle::-webkit-details-marker { display: none; }
+  .mobile-nav {
     position: absolute;
     top: 52px;
     right: 0;
@@ -176,8 +190,8 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
     gap: 0;
     font-size: 15px;
   }
-  .site-nav[data-open="true"] { display: flex; }
-  .site-nav a { display: flex; align-items: center; min-height: 44px; }
+  .mobile-menu:not([open]) .mobile-nav { display: none; }
+  .mobile-nav a { display: flex; align-items: center; min-height: 44px; }
   .page-content { overflow-wrap: break-word; }
   .contact-field { min-width: 0; font-size: 16px; }
   .contact-button { min-height: 44px; }
@@ -187,7 +201,11 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
   body { font-size: 15px; }
   .site-shell { width: min(100% - 36px, 640px); }
   .site-globe { padding-top: 20px; }
-  .ascii-globe { margin-bottom: 28px; }
+  .globe-decoration { margin-bottom: 20px; }
+  .site-shell:has(.contact-page) .site-globe { padding-top: 0; }
+  .site-shell:has(.contact-page) .ascii-globe-frame { font-size: 2px; line-height: 2.25px; }
+  .site-shell:has(.contact-page) .globe-pause { min-height: 34px; }
+  .contact-page .contact-form { margin-top: 22px; }
   .about-section { margin-top: 36px; }
   .experience-item { margin-bottom: 48px; }
   .experience-group + .experience-group { margin-top: 48px; }

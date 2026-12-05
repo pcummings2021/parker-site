@@ -11,7 +11,9 @@ const courierPrime = Courier_Prime({
 });
 
 export const metadata: Metadata = {
-  title: { default: "Parker", template: "%s — Parker" },
+  metadataBase: new URL("https://parkerparkerparker.com"),
+  title: { default: "Parker Cummings", template: "%s — Parker Cummings" },
+  twitter: { card: "summary_large_image" },
   description: "Software engineering and selected work by Parker Cummings.",
 };
 

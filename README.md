@@ -7,17 +7,17 @@ The site includes About, Experience, and Contact pages, plus an animated ASCII g
 ## Local development
 
 ```bash
-npm install
+npm ci
 npm run dev
 ```
 
 Open [http://localhost:3000](http://localhost:3000).
 
-Run `npm run build` to check the production build and `npm run lint` to run ESLint. The build downloads Courier Prime through Google Fonts; the contact form requires outbound SMTP access at runtime.
+Use Node.js 24. Pull requests run ESLint, TypeScript, a production build, and smoke checks. Run them locally with `npm run lint`, `npm run typecheck`, `npm run build`, and `npm run test:smoke`. The build downloads Courier Prime through Google Fonts; the contact form requires outbound SMTP access at runtime.
 
 ## Deployment
 
-Vercel is the recommended deployment target. Import this repository in Vercel, then add `parkerparkerparker.com` to the project and use the DNS records Vercel supplies in the existing Route 53 hosted zone.
+Vercel deploys `main` to production at [parkerparkerparker.com](https://parkerparkerparker.com). The GitHub Actions dev deploy hook builds previews from `dev`. The separate `parker-site-tf` repository manages the Route 53 apex record.
 
 ## Contact form
 
@@ -30,3 +30,5 @@ The Contact page sends messages from your Zoho mailbox to `me@parkerparkerparker
 Replies go to the visitor's email address. The form confirms success only after Zoho accepts the message. If sending is unavailable, it preserves the visitor's message and shows an error; it does not open their email app. Redeploy after adding or changing environment variables.
 
 See [Zoho's SMTP settings](https://www.zoho.com/mail/help/zoho-smtp.html) and [app password instructions](https://www.zoho.com/mail/help/adminconsole/two-factor-authentication.html).
+
+Preview deployments and smoke tests run without production SMTP credentials. Use a dedicated test mailbox to verify actual delivery outside production.

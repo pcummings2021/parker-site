@@ -1,17 +1,19 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 
 export const metadata: Metadata = {
   title: "About me",
+  alternates: { canonical: "/about" },
   description: "Parker Cummings is a Forward Deployed Engineer at Tonic AI in Melbourne, Florida.",
 };
 
 export default function AboutPage() {
   return (
     <main id="main-content" className="page">
-      <h1 className="sr-only">About me</h1>
+      <h1>About me</h1>
       <div className="page-content">
         <p>I&apos;m Parker Cummings, a software engineer working in Melbourne, Florida. My current role is Forward Deployed Engineer at Tonic AI.</p>
-        <p>I enjoy versatile startups working projects start-to-end, deep technical customer interactions, and producing quality standardized software.</p>
+        <p>I enjoy taking projects from idea to production, working directly with customers on technical problems, and building software that’s easy to maintain.</p>
         <p>Recently, I&apos;ve been working with:</p>
         <ul className="about-topics">
           <li>AWS infrastructure for standard, serverless, and containerized applications</li>
@@ -19,8 +21,8 @@ export default function AboutPage() {
           <li>Several model context protocol (MCP) servers/clients</li>
           <li>Encryption (format-preserving) tools for on-premise and cloud databases</li>
           <li>Biometric (facial) authentication applications</li>
-          <li>Listening to music</li>
         </ul>
+        <p className="about-experience"><Link href="/experience">See my experience and projects</Link>.</p>
         <section className="about-section" aria-labelledby="education-heading">
           <h2 id="education-heading">Education</h2>
           <article className="education-school">
